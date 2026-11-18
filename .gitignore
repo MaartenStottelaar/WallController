@@ -1,0 +1,14 @@
+# handmatige back-ups
+/WallController - kopie*/
+
+# build-uitvoer (opnieuw te maken in MCUXpresso)
+Debug/
+Release/
+*.axf
+*.o
+*.map
+*.su
+
+# Windows
+Thumbs.db
+desktop.ini
