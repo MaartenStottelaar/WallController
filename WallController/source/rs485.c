@@ -19,6 +19,7 @@
 #define RS485_FLEXCOMM_IDX	1U
 #define RS485_IRQ			FLEXCOMM1_IRQn
 #define RS485_RING_SIZE		512u		// power of 2, > the largest frame
+#define RS485_TURNAROUND_MS	3u			// 1 ms ticks after the last received byte: at least 2 ms
 
 #define RS485_ERR_FLAGS		(kUSART_RxError | kUSART_FramingErrorFlag | kUSART_NoiseErrorFlag | kUSART_ParityErrorFlag)
 
@@ -131,6 +132,10 @@ uint32_t RS485_RxOverflow(void)
 
 void RS485_Send(const uint8_t *data, uint32_t len)
 {
+	// turnaround time: give the master time to release the bus before we drive it
+	while (s_idleMs < RS485_TURNAROUND_MS)
+	{
+	}
 	DeRe(true);
 	for (uint32_t i = 0; i < len; i++)
 	{

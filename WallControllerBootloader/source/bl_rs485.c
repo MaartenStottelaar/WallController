@@ -83,6 +83,11 @@ bool Rs485_GetByte(uint8_t *byte, uint32_t timeoutMs)
 
 void Rs485_Send(const uint8_t *data, uint32_t len)
 {
+    /* Omschakeltijd: de master moet de bus loslaten voordat wij gaan sturen (minimaal 2 ms). */
+    const uint32_t turnStart = Rs485_Millis();
+    while ((Rs485_Millis() - turnStart) < 3u)
+    {
+    }
     DeRe(true);
     for (uint32_t i = 0; i < len; i++)
     {
