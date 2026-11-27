@@ -30,7 +30,8 @@
 
 
 /* TODO: insert other include files here. */
-
+// File must be programmed at address 0x4000 to use with bootloader
+// file must be programmed with PY tool to set correct meta data
 
 //*****************************************************
 // \brief handles the system tick

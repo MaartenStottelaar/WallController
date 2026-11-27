@@ -1,0 +1,7 @@
+ExitOnError 1
+r
+h
+loadfile "D:\SWDEV1\Microsandmore\2642MM\MultiZoneAudioWallController\Embedded\Wallcontroller\trunk\WallController\Debug\WallController.hex"
+qc
+
+qc
