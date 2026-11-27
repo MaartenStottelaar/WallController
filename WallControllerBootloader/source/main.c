@@ -437,7 +437,9 @@ int main(void)
 
     if (!stay && App_IsValid())
     {
-        /* Korte luisterperiode: komt er een geldig frame voor ons, dan blijven we in de bootloader. */
+        /* Korte luisterperiode: komt er een bootloader-commando voor ons, dan blijven we in de bootloader.
+         * Andere commando's (de gewone polling van de applicatie, 0x10 en hoger) worden genegeerd:
+         * de RPi blijft ook pollen terwijl wij opstarten. */
         const uint32_t start = Rs485_Millis();
         for (;;)
         {
@@ -452,7 +454,7 @@ int main(void)
             {
                 Jump_To_App();
             }
-            if (r == RX_OK && (s_rx.addr == BlAddr_Get()))
+            if (r == RX_OK && (s_rx.addr == BlAddr_Get()) && s_rx.cmd >= CMD_PING && s_rx.cmd <= CMD_BOOT)
             {
                 Process(&s_rx);
                 break; /* in bootloader blijven */
