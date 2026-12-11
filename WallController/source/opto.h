@@ -1,7 +1,7 @@
 //*****************************************************
 //  Name            : opto.h
 //  Application     : WallController
-//  Description     : on/off input from an optocoupler (HWVER0, PIO0_9).
+//  Description     : on/off input from an optocoupler (EXT_ON, PIO0_9).
 //
 //  The wall controller follows the opto: a change from off to on switches the zone on, a
 //  change from on to off switches it off, as if the user pressed the power key. Only the

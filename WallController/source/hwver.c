@@ -106,8 +106,8 @@ bool HWVER_Init(void)
  * \return
  *************************************************************************/
 
-// NOTE: HWVER0 (PIO0_9) is now the optocoupler input of opto.c, so bit 0 of this code is no
-// longer a hardware version. HWVER_Get() is not used anywhere at the moment.
+// NOTE: PIO0_9 (formerly HWVER0) is now the optocoupler input EXT_ON of opto.c, so the hardware
+// version has one bit left (HWVER1 = bit 0). HWVER_Get() is not used anywhere at the moment.
 uint8_t HWVER_Get(void)
 {
 	uint8_t tmp= 0;
