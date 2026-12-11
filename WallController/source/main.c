@@ -26,6 +26,7 @@
 #include "rs485.h"
 #include "comms.h"
 #include "nodeaddr.h"
+#include "opto.h"
 #include "use.h"
 
 
@@ -52,6 +53,7 @@ void SysTick_Handler(void)
 	UI_Tick1ms();
 	RS485_Tick1ms();
 	COMMS_Tick1ms();
+	OPTO_Tick1ms();
 }
 /* TODO: insert other definitions and declarations here. */
 
@@ -70,6 +72,7 @@ int main(void) {
 #endif
 
 	SystemCoreClockUpdate();
+	OPTO_Init();				// before the SysTick starts: it samples the opto input
 	SysTick_Config(SystemCoreClock / 1000);
 #ifdef WC_DEBUG_TICK
 	PRINTF("SystemCoreClock=%u Hz, SysTick LOAD=%u\r\n", (unsigned)SystemCoreClock, (unsigned)SysTick->LOAD);
@@ -124,6 +127,7 @@ int main(void) {
         }
 
         COMMS_Process();
+        OPTO_Process();	/* on/off from the optocoupler: only a change switches the zone */
         UI_Process();	/* menu timeout + display (the display blocks for tens of ms) */
 
 #ifdef WC_DEBUG_TICK
