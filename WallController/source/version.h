@@ -33,7 +33,7 @@
 //*  DEFINED DATA
 //*****************************************************
 
-#define SW_VER_0		1			// rev of software version of progam 0..255
+#define SW_VER_0		2			// rev of software version of progam 0..255
 #define SW_VER_1		0			// minor software version of progam 0..255
 #define SW_VER_2		3			// major software version of progam 0..255
 #define SW_VARIANT		1			// variantcode
