@@ -318,11 +318,11 @@ void BOARD_InitBootPins(void);
 #define BOARD_INITPINS_RSA_PIN 5U  /*!<@brief 1U pin index: 5 */
                                    /* @} */
 
-/*! @name PIO0_9 (number 28), HWVER0
+/*! @name PIO0_9 (number 28), EXT_ON
   @{ */
-#define BOARD_INITPINS_HWVER0_GPIO GPIO /*!<@brief GPIO device name: GPIO */
-#define BOARD_INITPINS_HWVER0_PORT 0U   /*!<@brief PORT device name: 0U */
-#define BOARD_INITPINS_HWVER0_PIN 9U    /*!<@brief 0U pin index: 9 */
+#define BOARD_INITPINS_EXT_ON_GPIO GPIO /*!<@brief GPIO device name: GPIO */
+#define BOARD_INITPINS_EXT_ON_PORT 0U   /*!<@brief PORT device name: 0U */
+#define BOARD_INITPINS_EXT_ON_PIN 9U    /*!<@brief 0U pin index: 9 */
                                         /* @} */
 
 /*! @name PIO1_1 (number 29), DISP_CS

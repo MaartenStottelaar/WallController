@@ -112,11 +112,8 @@ uint8_t HWVER_Get(void)
 {
 	uint8_t tmp= 0;
 
-	if (!GPIO_PinRead(BOARD_INITPINS_HWVER0_GPIO, BOARD_INITPINS_HWVER0_PORT, BOARD_INITPINS_HWVER0_PIN)) {
-		tmp+= 1;
-	}
 	if (!GPIO_PinRead(BOARD_INITPINS_HWVER1_GPIO, BOARD_INITPINS_HWVER1_PORT, BOARD_INITPINS_HWVER1_PIN)) {
-		tmp+= 2;
+		tmp+= 1;
 	}
 	return tmp;
 }

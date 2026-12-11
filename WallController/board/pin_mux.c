@@ -22,7 +22,7 @@ pin_labels:
 - {pin_num: '14', pin_signal: PIO0_27/FC2_TXD_SCL_MISO_WS/CTIMER3_MAT2/SCT0_OUT6/PLU_OUT0/SECURE_GPIO0_27, label: SPARE7, identifier: SPARE7}
 - {pin_num: '17', pin_signal: PIO1_21/CTIMER3_MAT2/FC4_RXD_SDA_MOSI_DATA/PLU_OUT3, label: RSB, identifier: RSB}
 - {pin_num: '18', pin_signal: PIO1_5/FC0_RXD_SDA_MOSI_DATA/CTIMER2_MAT0/SCT_GPI0, label: RSA, identifier: RSA}
-- {pin_num: '28', pin_signal: PIO0_9/FC3_SSEL2/FC5_TXD_SCL_MISO_WS/SECURE_GPIO0_9/ACMP0_B, label: HWVER0, identifier: HWVER0}
+- {pin_num: '28', pin_signal: PIO0_9/FC3_SSEL2/FC5_TXD_SCL_MISO_WS/SECURE_GPIO0_9/ACMP0_B, label: EXT_ON, identifier: HWVER0;EXT_ON}
 - {pin_num: '29', pin_signal: PIO1_1/FC3_RXD_SDA_MOSI_DATA/CT_INP3/SCT_GPI5/HS_SPI_SSEL1/PLU_OUT4, label: DISP_CS, identifier: DISP_CS}
 - {pin_num: '30', pin_signal: PIO0_26/FC2_RXD_SDA_MOSI_DATA/CLKOUT/CT_INP14/SCT0_OUT5/FC0_SCK/HS_SPI_MOSI/SECURE_GPIO0_26, label: HWVER1, identifier: HWVER1}
 - {pin_num: '31', pin_signal: PIO1_2/CAN0_TD/CTIMER0_MAT3/SCT_GPI6/HS_SPI_SCK/PLU_OUT5, label: DISP_RES, identifier: DISP_RES}
@@ -82,7 +82,8 @@ BOARD_InitPins:
     mode: pullUp}
   - {pin_num: '17', peripheral: PINT, signal: 'PINT, 0', pin_signal: PIO1_21/CTIMER3_MAT2/FC4_RXD_SDA_MOSI_DATA/PLU_OUT3}
   - {pin_num: '18', peripheral: PINT, signal: 'PINT, 1', pin_signal: PIO1_5/FC0_RXD_SDA_MOSI_DATA/CTIMER2_MAT0/SCT_GPI0}
-  - {pin_num: '28', peripheral: GPIO, signal: 'PIO0, 9', pin_signal: PIO0_9/FC3_SSEL2/FC5_TXD_SCL_MISO_WS/SECURE_GPIO0_9/ACMP0_B, direction: INPUT, mode: pullUp}
+  - {pin_num: '28', peripheral: GPIO, signal: 'PIO0, 9', pin_signal: PIO0_9/FC3_SSEL2/FC5_TXD_SCL_MISO_WS/SECURE_GPIO0_9/ACMP0_B, identifier: EXT_ON, direction: INPUT,
+    mode: pullUp}
   - {pin_num: '29', peripheral: GPIO, signal: 'PIO1, 1', pin_signal: PIO1_1/FC3_RXD_SDA_MOSI_DATA/CT_INP3/SCT_GPI5/HS_SPI_SSEL1/PLU_OUT4, direction: OUTPUT}
   - {pin_num: '30', peripheral: GPIO, signal: 'PIO0, 26', pin_signal: PIO0_26/FC2_RXD_SDA_MOSI_DATA/CLKOUT/CT_INP14/SCT0_OUT5/FC0_SCK/HS_SPI_MOSI/SECURE_GPIO0_26,
     direction: INPUT, mode: pullUp}
@@ -145,12 +146,12 @@ void BOARD_InitPins(void)
     /* Initialize GPIO functionality on pin PIO0_6 (pin 45)  */
     GPIO_PinInit(BOARD_INITPINS_SPARE10_GPIO, BOARD_INITPINS_SPARE10_PORT, BOARD_INITPINS_SPARE10_PIN, &SPARE10_config);
 
-    gpio_pin_config_t HWVER0_config = {
+    gpio_pin_config_t EXT_ON_config = {
         .pinDirection = kGPIO_DigitalInput,
         .outputLogic = 0U
     };
     /* Initialize GPIO functionality on pin PIO0_9 (pin 28)  */
-    GPIO_PinInit(BOARD_INITPINS_HWVER0_GPIO, BOARD_INITPINS_HWVER0_PORT, BOARD_INITPINS_HWVER0_PIN, &HWVER0_config);
+    GPIO_PinInit(BOARD_INITPINS_EXT_ON_GPIO, BOARD_INITPINS_EXT_ON_PORT, BOARD_INITPINS_EXT_ON_PIN, &EXT_ON_config);
 
     gpio_pin_config_t SPARE4_config = {
         .pinDirection = kGPIO_DigitalInput,

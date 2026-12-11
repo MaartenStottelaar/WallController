@@ -25,8 +25,8 @@ static volatile bool		s_pendingOn;		// ... and this is the state to switch to
 
 static inline void Sample(void)
 {
-	const uint32_t level = GPIO_PinRead(BOARD_INITPINS_HWVER0_GPIO, BOARD_INITPINS_HWVER0_PORT,
-	                                    BOARD_INITPINS_HWVER0_PIN) ? 1u : 0u;
+	const uint32_t level = GPIO_PinRead(BOARD_INITPINS_EXT_ON_GPIO, BOARD_INITPINS_EXT_ON_PORT,
+	                                    BOARD_INITPINS_EXT_ON_PIN) ? 1u : 0u;
 
 	if (level == OPTO_ACTIVE_LEVEL)
 	{
