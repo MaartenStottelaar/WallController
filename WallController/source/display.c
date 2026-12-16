@@ -344,7 +344,7 @@ void DISPLAY_Off(void)
 void DISPLAY_Rest(const audio_state_t *state, const audio_limits_t * limits, const char * sourceName)
 {
 	u8g2_ClearBuffer(&u8g2);
-	u8g2_SetFont(&u8g2, u8g2_font_ncenB10_tr);
+	u8g2_SetFont(&u8g2, u8g2_font_helvR12_tr);
 	int w = u8g2_GetStrWidth(&u8g2, "MZ8 Audio");
 	u8g2_DrawStr(&u8g2, (DISPLAY_WIDTH - w) / 2, 18, "MZ8 Audio");
 
