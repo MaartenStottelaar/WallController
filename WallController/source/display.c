@@ -334,10 +334,10 @@ void DISPLAY_Off(void)
 {
 	u8g2_ClearBuffer(&u8g2);
 	u8g2_SetFont(&u8g2, u8g2_font_6x10_tr);
-	int w = u8g2_GetStrWidth(&u8g2, "Standby");
-	u8g2_DrawStr(&u8g2, (DISPLAY_WIDTH - w) / 2, 24, "Standby");
-	w = u8g2_GetStrWidth(&u8g2, "(Press to start)");
-	u8g2_DrawStr(&u8g2, (DISPLAY_WIDTH - w) / 2, 44, "(Press to start)");
+	int w = u8g2_GetStrWidth(&u8g2, "Taking a Break");
+	u8g2_DrawStr(&u8g2, (DISPLAY_WIDTH - w) / 2, 30, "Taking a Break");
+	//w = u8g2_GetStrWidth(&u8g2, "(Press to start)");
+	//u8g2_DrawStr(&u8g2, (DISPLAY_WIDTH - w) / 2, 44, "(Press to start)");
 	u8g2_SendBuffer(&u8g2);
 }
 
